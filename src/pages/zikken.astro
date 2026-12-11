@@ -1,0 +1,19 @@
+---
+import BlogPost from '../layouts/BlogPost.astro';
+import Playground from '../zikken/zikken.mdx';
+
+const isDevelopment = import.meta.env.DEV;
+
+if (!isDevelopment) {
+  return new Response(null, { status: 404 });
+}
+---
+<BlogPost
+  title="ここは実験用サイトです
+よくアクセスできたねすごい!!!!
+ここにきても何も意味ないよ"
+  description="Experimental page"
+  pubDate={new Date()}
+>
+  <Playground />
+</BlogPost>

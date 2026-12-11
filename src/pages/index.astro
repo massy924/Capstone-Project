@@ -1,0 +1,110 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { getCollection } from 'astro:content';
+const latestPosts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 5);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>Capstone Project</h1>
+			<p>
+				ここには挨拶とせつめい
+			</p>
+			<p>
+				何か書く
+			</p>
+			<p>Latest Blog Posts</p>
+			<div class="articlelist">
+    {latestPosts.map((post) => (
+        <a class="card" href={`/blog/${post.id}/`}>
+            <div class="header">
+                <h3>{post.data.title}</h3>
+                <span>↗</span>
+            </div>
+
+            <p class="date">
+                {post.data.pubDate.toLocaleDateString('en-US')}
+            </p>
+
+            <p class="description">
+                {post.data.description}
+            </p>
+        </a>
+    ))}
+</div>
+			<p>
+				か
+			</p>
+			<p>
+				き
+			</p>
+		</main>
+		<Footer />
+	</body>
+</html>
+<style>
+	.articlelist {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.card {
+    display: block;
+	width: 100%;
+	min-height: 50px;
+	max-height: 100px;
+    padding: 10px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #222;
+    background: white;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.hover {
+    background: #f8f8f8;
+    border-color: #bbb;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.header span {
+    color: #888;
+}
+
+.card .date {
+    color: #999;
+    font-size: 12px;
+	margin-top: 0;
+	margin-bottom: 0px;
+}
+
+.card .description {
+    color: #666;
+    font-size: 14px;
+	margin-top: 0px;
+    margin-bottom: 0;
+}
+</style>

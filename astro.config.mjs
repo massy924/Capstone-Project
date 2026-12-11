@@ -4,10 +4,23 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
+const developmentOnlyRoute = {
+	name: 'development-only-route',
+	hooks: {
+		'astro:config:setup': ({ command, injectRoute }) => {
+			if (command === 'dev') {
+				injectRoute({
+					pattern: '/zikken',
+					entrypoint: './src/zikken/zikken.astro',
+				});
+			}
+		},
+	},
+};
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://example.com',
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap(), developmentOnlyRoute],
 	fonts: [
 		{
 			provider: fontProviders.local(),
